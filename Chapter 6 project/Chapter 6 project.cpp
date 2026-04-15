@@ -5,32 +5,33 @@
 #include <iomanip>
 
 double validateInput();
-double calculateRetailPrice(double,double);
-void displayPrice(double);
+
+void getNewDivision(int i, double& highestValue, int& divNum);
 
 int main()
 {
-    std::cout << "Retail price Program\n";
-
-    char con;
-
-    do {
-        double wholesale, markup, retail;
-        std::cout << "Enter a wholesale price\n";
-        wholesale = validateInput();
-        std::cout << "Enter a markup\n";
-        markup = validateInput();
-
-        retail = calculateRetailPrice(markup, wholesale);
-
-        displayPrice(retail);
-
-        std::cout << "do you wnat to contiue?(y for yese)";
-        std::cin >> con;
-    } while (con == 'y');
-
-
+    int numberOfdivisions = validateInput();
+    double highestValue=0;
+    int highestDivNum = 0;
+    for (int i = 1; i <= numberOfdivisions; i++)
+    {
+        getNewDivision(i, highestValue, highestDivNum);
+    }
+    std::cout << "The highest earning division was division "<<highestDivNum;
     return 0;
+}
+
+void getNewDivision(int i, double& highestValue,int&highestDivNum)
+{
+    double divisionMoney;
+    std::cout << "Please enter the dollar value for Division " << i;
+
+    divisionMoney = validateInput();
+    if (divisionMoney > highestValue)
+    {
+        highestValue = divisionMoney;
+        highestDivNum = i;
+    }
 }
 
 /// <summary>
@@ -50,22 +51,6 @@ double validateInput()
         std::cin >> num;
     }
     return num;
-}
-
-/// <summary>
-/// Calculates the retail price
-/// </summary>
-/// <param name="markup">Mark up Percent</param>
-/// <param name="wholeSale">Whole Sale Price</param>
-/// <returns>Retail Price</returns>
-double calculateRetailPrice(double markup, double wholeSale)
-{
-    return wholeSale*(1+markup/100);
-}
-void displayPrice(double retailPrice)
-{
-    std::cout << std::setprecision(2)<<std::fixed<<std::showpoint;
-    std::cout << "The retail price of the item is " << retailPrice<<std::endl;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
