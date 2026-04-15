@@ -2,10 +2,70 @@
 //
 
 #include <iostream>
+#include <iomanip>
+
+double validateInput();
+double calculateRetailPrice(double,double);
+void displayPrice(double);
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    std::cout << "Retail price Program\n";
+
+    char con;
+
+    do {
+        double wholesale, markup, retail;
+        std::cout << "Enter a wholesale price\n";
+        wholesale = validateInput();
+        std::cout << "Enter a markup\n";
+        markup = validateInput();
+
+        retail = calculateRetailPrice(markup, wholesale);
+
+        displayPrice(retail);
+
+        std::cout << "do you wnat to contiue?(y for yese)";
+        std::cin >> con;
+    } while (con == 'y');
+
+
+    return 0;
+}
+
+/// <summary>
+///Take user input
+///Check if input is negative
+///Keep taking input until it is positive
+/// </summary>
+/// <returns>Valid input from user</returns>
+double validateInput()
+{
+    int num;
+    std::cout << " Please enter a positive number:";
+    std::cin >> num;
+    while (num < 0)
+    {
+        std::cout << "Number must be postive:";
+        std::cin >> num;
+    }
+    return num;
+}
+
+/// <summary>
+/// Calculates the retail price
+/// </summary>
+/// <param name="markup">Mark up Percent</param>
+/// <param name="wholeSale">Whole Sale Price</param>
+/// <returns>Retail Price</returns>
+double calculateRetailPrice(double markup, double wholeSale)
+{
+    return wholeSale*(1+markup/100);
+}
+void displayPrice(double retailPrice)
+{
+    std::cout << std::setprecision(2)<<std::fixed<<std::showpoint;
+    std::cout << "The retail price of the item is " << retailPrice<<std::endl;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
